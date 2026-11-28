@@ -1,0 +1,5 @@
+# override: srsdu2 uses the queue-tuning conf given in $QT_CONF (new file; originals untouched)
+services:
+  du2:
+    volumes:
+      - ${QT_CONF}:/config/du.conf

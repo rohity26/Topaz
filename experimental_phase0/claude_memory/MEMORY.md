@@ -1,0 +1,5 @@
+- [50h downlink-UDP collection run](fifty-hour-collection-run.md) — what is collecting, how to check it, what has broken before
+- [Deferred preprocessing decisions](deferred-preprocessing-decisions.md) — eth2 CU feature fix and non-uniform Δt, both to handle after the run
+- [Keep replies short](short-replies.md) — terse status: counts, verdict, ETA
+- [Collection status from logs](collection-status-via-log.md) — run collection_status.sh; every run must log enough to answer status
+- [Handover doc](handover-doc.md) — PROJECT_STATE.md is the context of record; backup_claude_context.sh preserves it

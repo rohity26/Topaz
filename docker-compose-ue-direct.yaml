@@ -1,0 +1,35 @@
+# Broker feasibility test: 2 UEs on ONE cell. Each UE's downlink is served by
+# zmq_broker (duplicated from the single DU stream); each UE's uplink is pulled
+# by the broker and summed before reaching the DU.
+services:
+  ue0:
+    container_name: srsue0
+    image: srsue:split_8_zmq
+    user: root
+    build:
+      context: UE
+      dockerfile: Dockerfile
+      args:
+        OS_VERSION: '22.04'
+    devices:
+    - /dev/net/tun
+    cap_add:
+    - SYS_NICE
+    - SYS_RESOURCE
+    - NET_ADMIN
+    - CAP_IPC_LOCK
+    env_file:
+    - .env
+    volumes:
+    - ./UE/ue_direct_s0.conf:/configs/ue.conf
+    - /dev/null:/tmp/ue.log
+    environment:
+    - LD_LIBRARY_PATH=/srsue_4G/lib/src/phy/rf/
+    - PING=${PING}
+    networks:
+      oran-intel:
+        ipv4_address: 175.53.2.1
+    command: bash -c '/srsue_4G/srsue/src/srsue /configs/ue.conf'
+networks:
+  oran-intel:
+    external: true

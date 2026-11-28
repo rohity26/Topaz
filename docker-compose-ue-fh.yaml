@@ -1,0 +1,311 @@
+# Split-interface (fronthaul) variant of docker-compose-ue++.yaml -- GENERATED, do not hand-edit.
+# Identical to docker-compose-ue++.yaml except: ZMQ I/Q between each DU and its UE runs on fronthaul-net
+# (177.53.0.0/16, DU eth2) instead of oran-intel, so DU eth0 carries F1 to the CU only.
+services:
+  ue0:
+    container_name: srsue0
+    image: srsue:split_8_zmq
+    user: root
+    build:
+      context: UE
+      dockerfile: Dockerfile
+      args:
+        OS_VERSION: '22.04'
+    devices:
+    - /dev/net/tun
+    cap_add:
+    - SYS_NICE
+    - SYS_RESOURCE
+    - NET_ADMIN
+    - CAP_IPC_LOCK
+    env_file:
+    - .env
+    volumes:
+    - ./UE/ue_fh_0.conf:/configs/ue.conf
+    - /dev/null:/tmp/ue.log
+    environment:
+    - LD_LIBRARY_PATH=/srsue_4G/lib/src/phy/rf/
+    - PING=${PING}
+    networks:
+      fronthaul-net:
+        ipv4_address: 177.53.2.1
+    command: bash -c '/srsue_4G/srsue/src/srsue /configs/ue.conf'
+  ue1:
+    container_name: srsue1
+    image: srsue:split_8_zmq
+    user: root
+    devices:
+    - /dev/net/tun
+    cap_add:
+    - SYS_NICE
+    - SYS_RESOURCE
+    - NET_ADMIN
+    - CAP_IPC_LOCK
+    env_file:
+    - .env
+    volumes:
+    - ./UE/ue_fh_1.conf:/configs/ue.conf
+    - /dev/null:/tmp/ue.log
+    environment:
+    - LD_LIBRARY_PATH=/srsue_4G/lib/src/phy/rf/
+    - PING=${PING}
+    networks:
+      fronthaul-net:
+        ipv4_address: 177.53.3.1
+    command: bash -c '/srsue_4G/srsue/src/srsue /configs/ue.conf'
+  ue2:
+    container_name: srsue2
+    image: srsue:split_8_zmq
+    user: root
+    devices:
+    - /dev/net/tun
+    cap_add:
+    - SYS_NICE
+    - SYS_RESOURCE
+    - NET_ADMIN
+    - CAP_IPC_LOCK
+    env_file:
+    - .env
+    volumes:
+    - ./UE/ue_fh_2.conf:/configs/ue.conf
+    - /dev/null:/tmp/ue.log
+    environment:
+    - LD_LIBRARY_PATH=/srsue_4G/lib/src/phy/rf/
+    - PING=${PING}
+    networks:
+      fronthaul-net:
+        ipv4_address: 177.53.4.1
+    command: bash -c '/srsue_4G/srsue/src/srsue /configs/ue.conf'
+  ue3:
+    container_name: srsue3
+    image: srsue:split_8_zmq
+    user: root
+    devices:
+    - /dev/net/tun
+    cap_add:
+    - SYS_NICE
+    - SYS_RESOURCE
+    - NET_ADMIN
+    - CAP_IPC_LOCK
+    env_file:
+    - .env
+    volumes:
+    - ./UE/ue_fh_3.conf:/configs/ue.conf
+    - /dev/null:/tmp/ue.log
+    environment:
+    - LD_LIBRARY_PATH=/srsue_4G/lib/src/phy/rf/
+    - PING=${PING}
+    networks:
+      fronthaul-net:
+        ipv4_address: 177.53.5.1
+    command: bash -c '/srsue_4G/srsue/src/srsue /configs/ue.conf'
+  ue4:
+    container_name: srsue4
+    image: srsue:split_8_zmq
+    user: root
+    devices:
+    - /dev/net/tun
+    cap_add:
+    - SYS_NICE
+    - SYS_RESOURCE
+    - NET_ADMIN
+    - CAP_IPC_LOCK
+    env_file:
+    - .env
+    volumes:
+    - ./UE/ue_fh_4.conf:/configs/ue.conf
+    - /dev/null:/tmp/ue.log
+    environment:
+    - LD_LIBRARY_PATH=/srsue_4G/lib/src/phy/rf/
+    - PING=${PING}
+    networks:
+      fronthaul-net:
+        ipv4_address: 177.53.6.1
+    command: bash -c '/srsue_4G/srsue/src/srsue /configs/ue.conf'
+  ue5:
+    container_name: srsue5
+    image: srsue:split_8_zmq
+    user: root
+    devices:
+    - /dev/net/tun
+    cap_add:
+    - SYS_NICE
+    - SYS_RESOURCE
+    - NET_ADMIN
+    - CAP_IPC_LOCK
+    env_file:
+    - .env
+    volumes:
+    - ./UE/ue_fh_5.conf:/configs/ue.conf
+    - /dev/null:/tmp/ue.log
+    environment:
+    - LD_LIBRARY_PATH=/srsue_4G/lib/src/phy/rf/
+    - PING=${PING}
+    networks:
+      fronthaul-net:
+        ipv4_address: 177.53.7.1
+    command: bash -c '/srsue_4G/srsue/src/srsue /configs/ue.conf'
+  ue6:
+    container_name: srsue6
+    image: srsue:split_8_zmq
+    user: root
+    devices:
+    - /dev/net/tun
+    cap_add:
+    - SYS_NICE
+    - SYS_RESOURCE
+    - NET_ADMIN
+    - CAP_IPC_LOCK
+    env_file:
+    - .env
+    volumes:
+    - ./UE/ue_fh_6.conf:/configs/ue.conf
+    - /dev/null:/tmp/ue.log
+    environment:
+    - LD_LIBRARY_PATH=/srsue_4G/lib/src/phy/rf/
+    - PING=${PING}
+    networks:
+      fronthaul-net:
+        ipv4_address: 177.53.8.1
+    command: bash -c '/srsue_4G/srsue/src/srsue /configs/ue.conf'
+  ue7:
+    container_name: srsue7
+    image: srsue:split_8_zmq
+    user: root
+    devices:
+    - /dev/net/tun
+    cap_add:
+    - SYS_NICE
+    - SYS_RESOURCE
+    - NET_ADMIN
+    - CAP_IPC_LOCK
+    env_file:
+    - .env
+    volumes:
+    - ./UE/ue_fh_7.conf:/configs/ue.conf
+    - /dev/null:/tmp/ue.log
+    environment:
+    - LD_LIBRARY_PATH=/srsue_4G/lib/src/phy/rf/
+    - PING=${PING}
+    networks:
+      fronthaul-net:
+        ipv4_address: 177.53.9.1
+    command: bash -c '/srsue_4G/srsue/src/srsue /configs/ue.conf'
+  ue8:
+    container_name: srsue8
+    image: srsue:split_8_zmq
+    user: root
+    devices:
+    - /dev/net/tun
+    cap_add:
+    - SYS_NICE
+    - SYS_RESOURCE
+    - NET_ADMIN
+    - CAP_IPC_LOCK
+    env_file:
+    - .env
+    volumes:
+    - ./UE/ue_fh_8.conf:/configs/ue.conf
+    - /dev/null:/tmp/ue.log
+    environment:
+    - LD_LIBRARY_PATH=/srsue_4G/lib/src/phy/rf/
+    - PING=${PING}
+    networks:
+      fronthaul-net:
+        ipv4_address: 177.53.11.1
+    command: bash -c '/srsue_4G/srsue/src/srsue /configs/ue.conf'
+  ue9:
+    container_name: srsue9
+    image: srsue:split_8_zmq
+    user: root
+    devices:
+    - /dev/net/tun
+    cap_add:
+    - SYS_NICE
+    - SYS_RESOURCE
+    - NET_ADMIN
+    - CAP_IPC_LOCK
+    env_file:
+    - .env
+    volumes:
+    - ./UE/ue_fh_9.conf:/configs/ue.conf
+    - /dev/null:/tmp/ue.log
+    environment:
+    - LD_LIBRARY_PATH=/srsue_4G/lib/src/phy/rf/
+    - PING=${PING}
+    networks:
+      fronthaul-net:
+        ipv4_address: 177.53.12.1
+    command: bash -c '/srsue_4G/srsue/src/srsue /configs/ue.conf'
+  metrics-server:
+    container_name: metrics_server
+    image: srsran/metrics_server
+    build:
+      context: RAN/srsRAN_Project/docker/metrics_server
+    environment:
+    - PORT=${METRICS_SERVER_PORT}
+    - BUCKET=${DOCKER_INFLUXDB_INIT_BUCKET}
+    - TESTBED=default
+    - URL=http://${DOCKER_INFLUXDB_INIT_HOST}:${DOCKER_INFLUXDB_INIT_PORT}
+    - ORG=${DOCKER_INFLUXDB_INIT_ORG}
+    - TOKEN=${DOCKER_INFLUXDB_INIT_ADMIN_TOKEN}
+    ports:
+    - 55555:${METRICS_SERVER_PORT}/udp
+    networks:
+      telemetry-net:
+        ipv4_address: 171.40.1.4
+  influxdb:
+    container_name: influxdb
+    image: influxdb:${DOCKER_INFLUXDB_VERSION}
+    volumes:
+    - influxdb-storage:/var/lib/influxdb2:rw
+    env_file:
+    - .env
+    restart: on-failure:10
+    ports:
+    - 8086:${DOCKER_INFLUXDB_INIT_PORT}
+    networks:
+      telemetry-net:
+        ipv4_address: 171.40.1.5
+  grafana:
+    container_name: grafana
+    image: srsran/grafana
+    build:
+      context: RAN/srsRAN_Project/docker/grafana
+    volumes:
+    - grafana-storage:/var/lib/grafana:rw
+    env_file:
+    - .env
+    depends_on:
+    - influxdb
+    - metrics-server
+    ports:
+    - 3300:${GRAFANA_PORT}
+    networks:
+      telemetry-net:
+        ipv4_address: 171.40.1.6
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+    - 6379:6379
+    networks:
+      oran-intel:
+        ipv4_address: 175.24.0.1
+volumes:
+  gnb-storage: null
+  grafana-storage: null
+  influxdb-storage: null
+  prometheus-storage:
+    driver: local
+    driver_opts:
+      type: none
+      device: ./setup/prometheus/
+      o: bind
+networks:
+  oran-intel:
+    external: true
+  telemetry-net:
+    external: true
+  fronthaul-net:
+    external: true

@@ -1,0 +1,90 @@
+# Exp 3 DU layer, 1CU+2DU. GENERATED -- do not hand-edit.
+# cells per DU: [2, 3]  (one UE per cell)
+# DU box raised to 6 cores / 6 GiB: each extra CELL costs ~0.42 cores and
+# ~0.29 GiB, and the old 3/3 box fit exactly ONE cell plus its 0.47 GiB MEM
+# stress -- a 4-cell DU was OOM-killed (exit 137). All DUs get the same box
+# so Exp 3 is internally consistent. The CU is deliberately left at 3/3.
+services:
+  du0:
+    container_name: srsdu0
+    image: srsran:split_8_zmq
+    stdin_open: true
+    tty: true
+    privileged: true
+    cap_add:
+    - SYS_NICE
+    - CAP_SYS_PTRACE
+    - NET_ADMIN
+    volumes:
+    - /dev/bus/usb/:/dev/bus/usb/
+    - /usr/share/uhd/images:/usr/share/uhd/images
+    - ./RAN/du_varue2du_0.conf:/config/du.conf
+    - ./RAN/du_entrypoint.sh:/tmp/entrypoint.sh
+    networks:
+      oran-intel:
+        ipv4_address: 175.53.1.10
+      telemetry-net:
+        ipv4_address: 171.53.1.10
+    command: bash -c 'chmod +x /tmp/entrypoint.sh && /tmp/entrypoint.sh && srsdu -c
+      /config/du.conf'
+    deploy:
+      resources:
+        limits:
+          cpus: '6.0'
+          memory: 6G
+        reservations:
+          cpus: '3.0'
+          memory: 3G
+  du1:
+    container_name: srsdu1
+    image: srsran:split_8_zmq
+    stdin_open: true
+    tty: true
+    privileged: true
+    cap_add:
+    - SYS_NICE
+    - CAP_SYS_PTRACE
+    - NET_ADMIN
+    volumes:
+    - /dev/bus/usb/:/dev/bus/usb/
+    - /usr/share/uhd/images:/usr/share/uhd/images
+    - ./RAN/du_varue2du_1.conf:/config/du.conf
+    - ./RAN/du_entrypoint.sh:/tmp/entrypoint.sh
+    networks:
+      oran-intel:
+        ipv4_address: 175.53.1.13
+      telemetry-net:
+        ipv4_address: 171.53.1.13
+    command: bash -c 'chmod +x /tmp/entrypoint.sh && /tmp/entrypoint.sh && srsdu -c
+      /config/du.conf'
+    deploy:
+      resources:
+        limits:
+          cpus: '6.0'
+          memory: 6G
+        reservations:
+          cpus: '3.0'
+          memory: 3G
+  redis:
+    image: redis:latest
+    container_name: redis
+    ports:
+    - 6379:6379
+    networks:
+      oran-intel:
+        ipv4_address: 175.24.0.1
+volumes:
+  gnb-storage: null
+  grafana-storage: null
+  influxdb-storage: null
+  prometheus-storage:
+    driver: local
+    driver_opts:
+      type: none
+      device: ./setup/prometheus/
+      o: bind
+networks:
+  oran-intel:
+    external: true
+  telemetry-net:
+    external: true

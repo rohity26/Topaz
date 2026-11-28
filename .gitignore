@@ -163,3 +163,37 @@ experimental_phase0/data/
 setup/prometheus-data/
 nohup.out
 *.pptx
+
+# =====================================================================
+# Added 2026-11-28 -- keep large files out of pushes.
+# Datasets under experimental_phase0/data_fs_plane/ are already ignored above.
+# =====================================================================
+
+# ---- Reference copy of the whole repo (14 GB) ----------------------
+REFERENCE_TOPAZ_LATEST/
+
+# ---- Packages, archives, images, binaries ---------------------------
+*.deb
+*.rpm
+*.iso
+*.img
+*.bz2
+*.xz
+*.7z
+*.rar
+*.whl
+*.bin
+
+# ---- Plot / report build output -------------------------------------
+experimental_phase0/.plot_build/
+experimental_phase0/.vt_build/
+experimental_phase0/.flap_build/
+experimental_phase0/*.html
+
+# ---- Large trace / data dumps ---------------------------------------
+*.pcap
+*.pcapng
+*.csv.bz2
+*.jsonl
+*.sqlite
+*.db
